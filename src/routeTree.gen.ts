@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BattlesIndexRouteImport } from './routes/battles.index'
+import { Route as BattlesBattleIdRouteImport } from './routes/battles.$battleId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BattlesIndexRoute = BattlesIndexRouteImport.update({
+  id: '/battles/',
+  path: '/battles/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BattlesBattleIdRoute = BattlesBattleIdRouteImport.update({
+  id: '/battles/$battleId',
+  path: '/battles/$battleId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/battles/$battleId': typeof BattlesBattleIdRoute
+  '/battles/': typeof BattlesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/battles/$battleId': typeof BattlesBattleIdRoute
+  '/battles': typeof BattlesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/battles/$battleId': typeof BattlesBattleIdRoute
+  '/battles/': typeof BattlesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/battles/$battleId' | '/battles/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/battles/$battleId' | '/battles'
+  id: '__root__' | '/' | '/battles/$battleId' | '/battles/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BattlesBattleIdRoute: typeof BattlesBattleIdRoute
+  BattlesIndexRoute: typeof BattlesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/battles/': {
+      id: '/battles/'
+      path: '/battles'
+      fullPath: '/battles/'
+      preLoaderRoute: typeof BattlesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/battles/$battleId': {
+      id: '/battles/$battleId'
+      path: '/battles/$battleId'
+      fullPath: '/battles/$battleId'
+      preLoaderRoute: typeof BattlesBattleIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BattlesBattleIdRoute: BattlesBattleIdRoute,
+  BattlesIndexRoute: BattlesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

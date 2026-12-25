@@ -14,4 +14,11 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("has pages for the battle list and a single battle", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/battles").at(-1)?.routeId).toBe("/battles/");
+    expect(router.matchRoutes("/battles/48231").at(-1)?.routeId).toBe("/battles/$battleId");
+  });
 });
