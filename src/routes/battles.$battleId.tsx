@@ -29,7 +29,7 @@ export const Route = createFileRoute("/battles/$battleId")({
     <Message title="Battle not found" text="This battle does not exist or is no longer available." />
   ),
   errorComponent: ({ error }: ErrorComponentProps) => (
-    <Message title="This battle could not be loaded" text={error.message} />
+    <Message title="This battle could not be loaded" text={error instanceof Error ? error.message : "Something went wrong. Please try again."} />
   ),
 });
 
