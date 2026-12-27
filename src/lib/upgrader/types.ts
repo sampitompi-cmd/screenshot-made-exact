@@ -1,4 +1,4 @@
-export type Rarity = "milspec" | "restricted" | "classified" | "covert" | "gold";
+export type Rarity = "consumer" | "industrial" | "milspec" | "restricted" | "classified" | "covert" | "gold";
 
 export interface Skin {
   id: string;

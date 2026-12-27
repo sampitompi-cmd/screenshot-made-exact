@@ -10,6 +10,8 @@ export const MAX_CHANCE = 90;
 export const MULTIPLIERS = [1.5, 2, 3, 4, 5, 10] as const;
 
 export const RARITY_LABEL: Record<Rarity, string> = {
+  consumer: "Consumer",
+  industrial: "Industrial",
   milspec: "Mil-Spec",
   restricted: "Restricted",
   classified: "Classified",
@@ -18,11 +20,13 @@ export const RARITY_LABEL: Record<Rarity, string> = {
 };
 
 export const RARITY_RANK: Record<Rarity, number> = {
-  milspec: 1,
-  restricted: 2,
-  classified: 3,
-  covert: 4,
-  gold: 5,
+  consumer: 1,
+  industrial: 2,
+  milspec: 3,
+  restricted: 4,
+  classified: 5,
+  covert: 6,
+  gold: 7,
 };
 
 const round2 = (n: number) => Math.round(n * 100) / 100;

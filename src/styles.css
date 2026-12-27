@@ -80,6 +80,8 @@
   --color-battle: var(--battle);
   --color-battle-bright: var(--battle-bright);
   --color-live: var(--live);
+  --color-rarity-consumer: var(--rarity-consumer);
+  --color-rarity-industrial: var(--rarity-industrial);
   --color-rarity-milspec: var(--rarity-milspec);
   --color-rarity-restricted: var(--rarity-restricted);
   --color-rarity-classified: var(--rarity-classified);
@@ -133,11 +135,13 @@
   --battle: oklch(0.66 0.16 250);
   --battle-bright: oklch(0.83 0.11 215);
   --live: oklch(0.78 0.17 155);
-  --rarity-milspec: oklch(0.64 0.17 258);
-  --rarity-restricted: oklch(0.63 0.2 300);
-  --rarity-classified: oklch(0.67 0.23 345);
-  --rarity-covert: oklch(0.65 0.22 25);
-  --rarity-gold: oklch(0.83 0.155 85);
+  --rarity-consumer: #8b93a3;
+  --rarity-industrial: #8fc4f5;
+  --rarity-milspec: #438af1;
+  --rarity-restricted: #9e64ee;
+  --rarity-classified: #ef46b5;
+  --rarity-covert: #f94144;
+  --rarity-gold: #f5be36;
 
   --gradient-gold: linear-gradient(135deg, var(--gold-bright), var(--gold) 45%, var(--amber));
   --gradient-panel: linear-gradient(

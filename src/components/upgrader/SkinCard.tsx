@@ -27,14 +27,17 @@ interface SkinCardProps {
   disabled: boolean;
   actionLabel: string;
   badge?: string;
+  /** "lg" is the roomier card used where cards fill a whole page. */
+  size?: "md" | "lg";
   onSelect: (skin: Skin) => void;
 }
 
-export function SkinCard({ skin, selected, disabled, actionLabel, badge, onSelect }: SkinCardProps) {
+export function SkinCard({ skin, selected, disabled, actionLabel, badge, size = "md", onSelect }: SkinCardProps) {
+  const lg = size === "lg";
   return (
     <button
       type="button"
-      className={cn("skin-card animate-rise p-2.5 pb-3.5", selected && "is-selected")}
+      className={cn("skin-card animate-rise", lg ? "p-3.5 pb-4" : "p-2.5 pb-3.5", selected && "is-selected")}
       style={rarityStyle(skin.rarity)}
       aria-pressed={selected}
       aria-label={`${actionLabel}: ${skin.weapon} ${skin.name} ${skin.wear}`}
@@ -51,19 +54,19 @@ export function SkinCard({ skin, selected, disabled, actionLabel, badge, onSelec
           <span className="rounded bg-background/70 px-1.5 py-0.5 text-gold">{badge}</span>
         ) : null}
       </span>
-      <span className="grid h-[84px] place-items-center px-1">
+      <span className={cn("grid place-items-center px-1", lg ? "h-[132px]" : "h-[84px]")}>
         <img
           src={skin.image}
           alt=""
           loading="lazy"
-          className="skin-card-img max-h-[76px] w-auto max-w-full object-contain"
+          className={cn("skin-card-img w-auto max-w-full object-contain", lg ? "max-h-[120px]" : "max-h-[76px]")}
         />
       </span>
-      <span className="mt-1 block truncate text-[11px] font-medium text-muted-foreground">
+      <span className={cn("mt-1 block truncate font-medium text-muted-foreground", lg ? "text-xs" : "text-[11px]")}>
         {skin.weapon}
       </span>
-      <span className="block truncate text-[13px] font-bold text-foreground">{skin.name}</span>
-      <span className="mt-1.5 flex items-center gap-1.5 text-[13px] font-bold text-gold">
+      <span className={cn("block truncate font-bold text-foreground", lg ? "text-[15px]" : "text-[13px]")}>{skin.name}</span>
+      <span className={cn("mt-1.5 flex items-center gap-1.5 font-bold text-gold", lg ? "text-[15px]" : "text-[13px]")}>
         <Coin />
         {formatBC(skin.value)}
       </span>

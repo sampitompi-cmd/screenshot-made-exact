@@ -21,4 +21,10 @@ describe("App routing", () => {
     expect(router.matchRoutes("/battles").at(-1)?.routeId).toBe("/battles/");
     expect(router.matchRoutes("/battles/48231").at(-1)?.routeId).toBe("/battles/$battleId");
   });
+
+  it("has a page for the inventory", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/inventory").at(-1)?.routeId).toBe("/inventory");
+  });
 });

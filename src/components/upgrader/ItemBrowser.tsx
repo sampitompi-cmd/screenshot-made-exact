@@ -15,7 +15,6 @@ import { cn } from "@/lib/utils";
 import { SkinCard, rarityStyle } from "./SkinCard";
 
 type Sort = "price-desc" | "price-asc" | "rarity";
-const RARITIES = Object.keys(RARITY_LABEL) as Rarity[];
 
 interface ItemBrowserProps {
   title: string;
@@ -62,6 +61,12 @@ export function ItemBrowser({
       return b.value - a.value;
     });
   }, [items, query, rarities, sort]);
+
+  // Only offer rarities this list actually holds.
+  const RARITIES = useMemo(
+    () => (Object.keys(RARITY_LABEL) as Rarity[]).filter((r) => items.some((s) => s.rarity === r)),
+    [items],
+  );
 
   const filtered = query !== "" || rarities.length > 0;
   const reset = () => {

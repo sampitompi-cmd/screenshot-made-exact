@@ -34,4 +34,5 @@ use the editor.
 - Upgrader rules (chance, zone, stake limits) are pure functions in `src/lib/upgrader/engine.ts`, covered by `src/test/upgrader-engine.test.ts`. Why: a backend can mirror them and they stay testable.
 - The UI reaches items, balance and roll results only through `upgraderService` in `src/lib/upgrader/service.ts`; sample data stays in `demo-data.ts`. Why: going live means swapping one implementation, not touching components.
 - Colours, gradients and animations are tokens/utilities in `src/styles.css`; components use them, not hard-coded colours. Why: one place controls the look.
+- Inventory follows the same split: rules in `src/lib/inventory/engine.ts` (tests in `src/test/inventory-engine.test.ts`), UI talks only to `inventoryService` in `src/lib/inventory/service.ts`. Why: same single swap point.
 - Battles mirror the Upgrader split: rules in `src/lib/battles/engine.ts` (tests in `src/test/battles-engine.test.ts`), UI talks only to `battlesService` in `src/lib/battles/service.ts`, sample data in its `demo-data.ts`. Why: same single swap point when a backend arrives.
