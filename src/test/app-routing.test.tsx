@@ -27,4 +27,10 @@ describe("App routing", () => {
 
     expect(router.matchRoutes("/inventory").at(-1)?.routeId).toBe("/inventory");
   });
+
+  it("has a page for the bank", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/bank").at(-1)?.routeId).toBe("/bank");
+  });
 });

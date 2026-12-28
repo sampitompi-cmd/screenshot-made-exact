@@ -25,15 +25,15 @@ import { Link } from "@tanstack/react-router";
 import { formatBC } from "@/lib/upgrader/engine";
 import { cn } from "@/lib/utils";
 
-type NavTarget = "/" | "/battles" | "/inventory";
-export type NavLabel = "UPGRADER" | "BATTLES" | "INVENTORY";
+type NavTarget = "/" | "/battles" | "/inventory" | "/bank";
+export type NavLabel = "UPGRADER" | "BATTLES" | "INVENTORY" | "BANK";
 
 const NAV: { label: string; icon: LucideIcon; to?: NavTarget }[] = [
   { label: "CASES", icon: Package },
   { label: "UPGRADER", icon: ChevronsUp, to: "/" },
   { label: "BATTLES", icon: Swords, to: "/battles" },
   { label: "INVENTORY", icon: Backpack, to: "/inventory" },
-  { label: "BANK", icon: Landmark },
+  { label: "BANK", icon: Landmark, to: "/bank" },
   { label: "TRADE", icon: ArrowLeftRight },
   { label: "MARKET", icon: Store },
   { label: "RANKING", icon: Trophy },

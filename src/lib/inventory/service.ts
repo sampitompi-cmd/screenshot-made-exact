@@ -25,6 +25,12 @@ export interface InventoryService {
   getInitialState(): InventoryState;
   /** Sells the given items and adds their value to the balance. */
   sell(itemIds: readonly string[]): SellResult;
+  /** Takes an item out of the inventory (for example into the bank); null when it is not there. */
+  removeItem(itemId: string): InventoryItem | null;
+  /** Puts an item back into the inventory. */
+  addItem(item: InventoryItem): void;
+  /** Adds BC to the balance. */
+  addBalance(amount: number): void;
 }
 
 class DemoInventoryService implements InventoryService {
@@ -54,6 +60,26 @@ class DemoInventoryService implements InventoryService {
     };
     this.listeners.forEach((l) => l());
     return { ok: true, sold: selling.length, earned };
+  };
+
+  private set(next: InventoryState) {
+    this.state = next;
+    this.listeners.forEach((l) => l());
+  }
+
+  removeItem = (itemId: string): InventoryItem | null => {
+    const item = this.state.items.find((i) => i.id === itemId) ?? null;
+    if (item) this.set({ ...this.state, items: this.state.items.filter((i) => i.id !== itemId) });
+    return item;
+  };
+
+  addItem = (item: InventoryItem) => {
+    if (this.state.items.some((i) => i.id === item.id)) return;
+    this.set({ ...this.state, items: [...this.state.items, item] });
+  };
+
+  addBalance = (amount: number) => {
+    if (amount > 0) this.set({ ...this.state, balance: this.state.balance + amount });
   };
 }
 

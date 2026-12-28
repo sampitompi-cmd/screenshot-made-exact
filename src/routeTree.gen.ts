@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BankRouteImport } from './routes/bank'
 import { Route as InventoryRouteImport } from './routes/inventory'
 import { Route as BattlesIndexRouteImport } from './routes/battles.index'
 import { Route as BattlesBattleIdRouteImport } from './routes/battles.$battleId'
@@ -17,6 +18,11 @@ import { Route as BattlesBattleIdRouteImport } from './routes/battles.$battleId'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BankRoute = BankRouteImport.update({
+  id: '/bank',
+  path: '/bank',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InventoryRoute = InventoryRouteImport.update({
@@ -37,12 +43,14 @@ const BattlesBattleIdRoute = BattlesBattleIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bank': typeof BankRoute
   '/inventory': typeof InventoryRoute
   '/battles/$battleId': typeof BattlesBattleIdRoute
   '/battles/': typeof BattlesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bank': typeof BankRoute
   '/inventory': typeof InventoryRoute
   '/battles/$battleId': typeof BattlesBattleIdRoute
   '/battles': typeof BattlesIndexRoute
@@ -50,20 +58,28 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/bank': typeof BankRoute
   '/inventory': typeof InventoryRoute
   '/battles/$battleId': typeof BattlesBattleIdRoute
   '/battles/': typeof BattlesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/inventory' | '/battles/$battleId' | '/battles/'
+  fullPaths: '/' | '/bank' | '/inventory' | '/battles/$battleId' | '/battles/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/inventory' | '/battles/$battleId' | '/battles'
-  id: '__root__' | '/' | '/inventory' | '/battles/$battleId' | '/battles/'
+  to: '/' | '/bank' | '/inventory' | '/battles/$battleId' | '/battles'
+  id:
+    | '__root__'
+    | '/'
+    | '/bank'
+    | '/inventory'
+    | '/battles/$battleId'
+    | '/battles/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BankRoute: typeof BankRoute
   InventoryRoute: typeof InventoryRoute
   BattlesBattleIdRoute: typeof BattlesBattleIdRoute
   BattlesIndexRoute: typeof BattlesIndexRoute
@@ -76,6 +92,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bank': {
+      id: '/bank'
+      path: '/bank'
+      fullPath: '/bank'
+      preLoaderRoute: typeof BankRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/inventory': {
@@ -104,6 +127,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BankRoute: BankRoute,
   InventoryRoute: InventoryRoute,
   BattlesBattleIdRoute: BattlesBattleIdRoute,
   BattlesIndexRoute: BattlesIndexRoute,
