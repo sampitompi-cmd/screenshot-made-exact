@@ -37,3 +37,5 @@ use the editor.
 - Inventory follows the same split: rules in `src/lib/inventory/engine.ts` (tests in `src/test/inventory-engine.test.ts`), UI talks only to `inventoryService` in `src/lib/inventory/service.ts`. Why: same single swap point.
 - Battles mirror the Upgrader split: rules in `src/lib/battles/engine.ts` (tests in `src/test/battles-engine.test.ts`), UI talks only to `battlesService` in `src/lib/battles/service.ts`, sample data in its `demo-data.ts`. Why: same single swap point when a backend arrives.
 - Bank follows the same split: rules in `src/lib/bank/engine.ts` (tests in `src/test/bank-engine.test.ts`), UI talks only to `bankService` in `src/lib/bank/service.ts`, which moves skins and BC through `inventoryService` and holds no currency or item list of its own. Why: one balance and one inventory.
+
+- Trade rules live in `src/lib/trade/engine.ts`; the UI uses `tradeService`, which reads the existing inventory and keeps demo offer history only, never transferring assets. Why: real trading requires an authenticated adapter, not a second inventory.

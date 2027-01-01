@@ -1,4 +1,8 @@
 # Roadmap
 
-- [ ] BATTLES: check the list, CREATE BATTLE window and battle view in the browser (built, not yet checked).
-- [ ] INVENTORY page on the Upgrader sample skins: built, check in the browser.
+- [x] BATTLES: browser checked list, CREATE BATTLE and completion with bots.
+- [x] INVENTORY: browser checked shared sample inventory and search.
+- [x] BANK: browser checked deposit and take out; engine tests pass.
+
+- [x] TRADE: shared-inventory preview, filters, offer totals, sending, responses and history checked on desktop and mobile.
+- [ ] Real player accounts/trading: requires a separate authenticated integration; not part of the TRADE interface request.
