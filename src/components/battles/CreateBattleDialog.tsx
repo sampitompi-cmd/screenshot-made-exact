@@ -15,6 +15,7 @@ import {
   entryCost,
 } from "@/lib/battles/engine";
 import type { BattleMode, PlayerCount } from "@/lib/battles/types";
+import type { CreateBattleInput } from "@/lib/battles/service";
 import { formatBC } from "@/lib/upgrader/engine";
 import { cn } from "@/lib/utils";
 
@@ -35,12 +36,13 @@ interface Props {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onCreated: (battleId: number) => void;
+  initialConfig?: CreateBattleInput;
 }
 
-export function CreateBattleDialog({ b, open, onOpenChange, onCreated }: Props) {
-  const [caseIds, setCaseIds] = useState<string[]>([]);
-  const [maxPlayers, setMaxPlayers] = useState<PlayerCount>(2);
-  const [mode, setMode] = useState<BattleMode>("standard");
+export function CreateBattleDialog({ b, open, onOpenChange, onCreated, initialConfig }: Props) {
+  const [caseIds, setCaseIds] = useState<string[]>(initialConfig?.caseIds ?? []);
+  const [maxPlayers, setMaxPlayers] = useState<PlayerCount>(initialConfig?.maxPlayers ?? 2);
+  const [mode, setMode] = useState<BattleMode>(initialConfig?.mode ?? "standard");
   const [error, setError] = useState<string | null>(null);
 
   const caseById = new Map(b.cases.map((c) => [c.id, c]));

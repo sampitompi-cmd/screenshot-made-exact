@@ -1,5 +1,5 @@
 import { Link, getRouteApi, useNavigate } from "@tanstack/react-router";
-import { Plus, Search, Swords } from "lucide-react";
+import { History, Plus, Search, Swords } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { SiteHeader } from "@/components/upgrader/SiteHeader";
@@ -264,9 +264,14 @@ export function BattlesPage() {
               {b.isDemo && " Cases, players and results here are sample data only."}
             </p>
           </div>
-          <button type="button" onClick={() => setCreateOpen(true)} className={cn(primaryButton, "h-12 px-6 text-sm")}>
-            <Plus className="size-4" strokeWidth={3} /> CREATE BATTLE
-          </button>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/battles/history" className={cn(primaryButton, "h-12 px-6 text-sm")}>
+              <History className="size-4" strokeWidth={3} /> BATTLE HISTORY
+            </Link>
+            <button type="button" onClick={() => setCreateOpen(true)} className={cn(primaryButton, "h-12 px-6 text-sm")}>
+              <Plus className="size-4" strokeWidth={3} /> CREATE BATTLE
+            </button>
+          </div>
         </div>
 
         <section aria-label="Battle filters" className="panel mt-5 flex flex-wrap items-center gap-3 p-3">
